@@ -1,0 +1,15 @@
+---
+services:
+  rimworld-together:
+    image: indifferentbroccoli/rimworld-together-server-docker
+    stdin_open: true
+    tty: true
+    stop_grace_period: 45s
+    restart: unless-stopped
+    container_name: rimworld-together
+    ports:
+      - 25555:25555
+    env_file:
+      - .env.example
+    volumes:
+      - ./server-data:/rimworld
